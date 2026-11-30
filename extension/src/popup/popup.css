@@ -165,6 +165,19 @@ body {
   display: none;
 }
 
+.premium-upsell {
+  background: var(--card-bg);
+  border: 1px dashed var(--primary);
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.premium-upsell p {
+  margin: 0 0 10px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
 .section-title {
   font-size: 12px;
   text-transform: uppercase;

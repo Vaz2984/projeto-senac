@@ -30,6 +30,14 @@ async function getBackendUrl() {
   return url.trim().replace(/\/+$/, '');
 }
 
+// Plano gratuito/premium (ver options.js) — o backend só chama a IA quando
+// plan === 'premium', mesmo que ANTHROPIC_API_KEY esteja configurada no
+// servidor. Sem nada salvo ainda, assume gratuito.
+async function getPlan() {
+  const stored = await FactAIBrowserAPI.storage.get(['factaiPlan']);
+  return stored && stored.factaiPlan === 'premium' ? 'premium' : 'free';
+}
+
 async function fetchWithTimeout(url, options, timeoutMs) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
@@ -64,13 +72,15 @@ async function analyzeArticle(article, tabId) {
     return result;
   }
 
+  const plan = await getPlan();
+
   try {
     const res = await fetchWithTimeout(
       `${backendUrl}/api/analyze`,
       {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(article),
+        body: JSON.stringify({ ...article, plan }),
       },
       FETCH_TIMEOUT_MS,
     );

@@ -35,6 +35,43 @@
           <li class="muted">Teste a conexão para ver quais sinais estão configurados.</li>
         </ul>
       </section>
+
+      <section class="plan-box">
+        <h2>Plano</h2>
+        <p class="muted">
+          No plano Gratuito, o FactAI usa reputação de domínio, heurísticas de texto e checagem de
+          fatos (Google Fact Check Tools). O plano Premium adiciona a <strong>análise por IA</strong>
+          (lê o conteúdo do artigo, não só a formatação — pega desinformação que os outros sinais
+          sozinhos não pegariam).
+        </p>
+
+        <div class="plan-cards">
+          <div id="planFreeCard" class="plan-card">
+            <div class="plan-card-title">Gratuito</div>
+            <div class="plan-card-price">R$ 0</div>
+            <ul class="plan-card-features">
+              <li>Reputação de domínio</li>
+              <li>Heurísticas de texto</li>
+              <li>Google Fact Check Tools</li>
+            </ul>
+          </div>
+          <div id="planPremiumCard" class="plan-card">
+            <div class="plan-card-title">Premium</div>
+            <div class="plan-card-price">R$ 29,90<span class="plan-card-period">/mês</span></div>
+            <ul class="plan-card-features">
+              <li>Tudo do Gratuito</li>
+              <li><strong>Análise por IA</strong> do conteúdo</li>
+            </ul>
+          </div>
+        </div>
+
+        <p id="planCurrentLabel" class="hint"></p>
+        <button id="togglePlanBtn" class="btn btn-primary"></button>
+        <p class="hint">
+          ⚠️ Modo de demonstração: este botão só simula a troca de plano localmente, sem cobrar nada
+          de verdade — não há processamento de pagamento real integrado ainda.
+        </p>
+      </section>
     </main>
 
     <script src="../browserApi.js"></script>

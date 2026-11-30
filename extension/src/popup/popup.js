@@ -72,6 +72,11 @@ function renderResult(data) {
     llmSection.classList.add('hidden');
   }
 
+  // llmGatedByPlan só vem true quando a IA de fato existe no servidor mas
+  // foi bloqueada por este ser o plano gratuito (ver backend/routes/analyze.js)
+  // — nunca aparece se a IA simplesmente não está configurada no backend.
+  document.getElementById('premiumUpsell').classList.toggle('hidden', !data.llmGatedByPlan);
+
   const signalsUsed = (data.signalsUsed || []).map((s) => SIGNAL_LABELS[s] || s);
   document.getElementById('signalsUsedLabel').textContent = signalsUsed.length
     ? `Sinais usados: ${signalsUsed.join(', ')}`
@@ -156,6 +161,7 @@ document.getElementById('analyzeBtn').addEventListener('click', () => triggerRea
 document.getElementById('retryBtn').addEventListener('click', () => triggerReanalyze(false));
 document.getElementById('reanalyzeBtn').addEventListener('click', () => triggerReanalyze(false));
 document.getElementById('forceAnalyzeBtn').addEventListener('click', () => triggerReanalyze(true));
+document.getElementById('upsellBtn').addEventListener('click', openOptionsPage);
 
 (async function init() {
   const tabs = await FactAIBrowserAPI.tabs.query({ active: true, currentWindow: true });

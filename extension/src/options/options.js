@@ -91,6 +91,52 @@ async function testConnection() {
   }
 }
 
+// --- Plano (Gratuito / Premium) -------------------------------------------
+//
+// MODO DE DEMONSTRAÇÃO: não há gateway de pagamento integrado ainda — o
+// botão abaixo só grava "premium" localmente (chrome.storage) pra simular o
+// que aconteceria depois de uma assinatura bem-sucedida. O backend respeita
+// esse campo (só chama a IA se plan === 'premium'), então o comportamento é
+// real mesmo sem cobrança real por trás.
+const freeCard = document.getElementById('planFreeCard');
+const premiumCard = document.getElementById('planPremiumCard');
+const planCurrentLabel = document.getElementById('planCurrentLabel');
+const togglePlanBtn = document.getElementById('togglePlanBtn');
+
+async function getPlan() {
+  const stored = await FactAIBrowserAPI.storage.get(['factaiPlan']);
+  return stored && stored.factaiPlan === 'premium' ? 'premium' : 'free';
+}
+
+function renderPlan(plan) {
+  freeCard.classList.toggle('active', plan === 'free');
+  premiumCard.classList.toggle('active', plan === 'premium');
+  planCurrentLabel.textContent =
+    plan === 'premium' ? 'Seu plano atual: Premium (análise por IA ativa).' : 'Seu plano atual: Gratuito.';
+  togglePlanBtn.textContent =
+    plan === 'premium' ? 'Voltar para o Gratuito' : 'Assinar Premium por R$ 29,90/mês (demonstração)';
+}
+
+async function loadPlan() {
+  renderPlan(await getPlan());
+}
+
+async function togglePlan() {
+  const current = await getPlan();
+  const next = current === 'premium' ? 'free' : 'premium';
+  await FactAIBrowserAPI.storage.set({ factaiPlan: next });
+  renderPlan(next);
+  setStatus(
+    next === 'premium'
+      ? 'Plano Premium ativado (demonstração) — a análise por IA entra na próxima análise.'
+      : 'Voltou para o plano Gratuito.',
+    'ok',
+  );
+}
+
+togglePlanBtn.addEventListener('click', togglePlan);
+loadPlan();
+
 document.getElementById('saveBtn').addEventListener('click', saveUrl);
 document.getElementById('testBtn').addEventListener('click', testConnection);
 
