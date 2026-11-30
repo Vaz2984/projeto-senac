@@ -1,5 +1,5 @@
 {
-  "_readme": "Lista curada manualmente, usada apenas como sinal-base gratuito e sempre disponível (independe de chaves de API). NÃO é uma lista definitiva nem substitui checagem de fatos em tempo real — a cobertura ampla vem do Google Fact Check Tools API e da análise por IA (ver src/analysis/factcheck.js e llm.js). Categorias: reliable (histórico de checagem editorial), questionable (viés forte / baixo rigor de apuração, mas não fabricação sistemática), fake (repetidamente desmentido por agências de checagem por publicar desinformação), satire (humor/paródia declarada, não são notícias reais). Contribuições e correções são bem-vindas — edite este arquivo.",
+  "_readme": "Lista curada manualmente, usada apenas como sinal-base gratuito e sempre disponível (independe de chaves de API). NÃO é uma lista definitiva nem substitui apuração em tempo real — a cobertura ampla vem da análise por IA (ver src/analysis/llm.js). Categorias: reliable (histórico de checagem editorial), questionable (viés forte / baixo rigor de apuração, mas não fabricação sistemática), fake (repetidamente desmentido por agências de checagem por publicar desinformação), satire (humor/paródia declarada, não são notícias reais). Contribuições e correções são bem-vindas — edite este arquivo.",
   "reliable": [
     "g1.globo.com",
     "oglobo.globo.com",

@@ -186,20 +186,14 @@ body {
   margin: 0 0 8px;
 }
 
-.reasons-list,
-.factchecks-list {
+.reasons-list {
   margin: 0;
   padding-left: 18px;
   line-height: 1.5;
 }
 
-.reasons-list li,
-.factchecks-list li {
+.reasons-list li {
   margin-bottom: 6px;
-}
-
-.factchecks-list a {
-  color: var(--primary);
 }
 
 .llm-summary {

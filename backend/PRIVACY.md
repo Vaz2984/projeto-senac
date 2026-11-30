@@ -31,16 +31,16 @@ coletado ou enviado.
   e quais sinais foram usados (ver `src/routes/analyze.js`) — nunca o texto
   completo do artigo, nem IP associado a conteúdo, nem qualquer dado do
   usuário.
-- Quando configuradas, duas APIs de terceiros podem ser chamadas **com o
-  texto do artigo público** (não com dados do usuário): Google Fact Check
-  Tools API e Anthropic API. Consulte as políticas de privacidade desses
-  provedores se for redistribuir o serviço.
+- Quando configurada (e no plano Premium), a API da Anthropic pode ser
+  chamada **com o texto do artigo público** (não com dados do usuário).
+  Consulte a política de privacidade desse provedor se for redistribuir o
+  serviço.
 
 ## Segurança aplicada no código
 
-- Chaves de API (`GOOGLE_FACT_CHECK_API_KEY`, `ANTHROPIC_API_KEY`) só
-  existem como variáveis de ambiente do servidor — nunca aparecem em
-  resposta HTTP, log, ou no código da extensão.
+- Chaves de API (`ANTHROPIC_API_KEY`) só existem como variáveis de
+  ambiente do servidor — nunca aparecem em resposta HTTP, log, ou no
+  código da extensão.
 - Cabeçalhos de segurança HTTP via `helmet`.
 - CORS restrito a origens de extensão de navegador (`chrome-extension://`,
   `moz-extension://`, `edge-extension://`) ou a uma allowlist explícita.

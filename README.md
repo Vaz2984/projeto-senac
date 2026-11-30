@@ -22,19 +22,16 @@ IA analisar — por isso existe o `backend/`, que você hospeda **na nuvem**
 
 ## Como a análise funciona
 
-O backend combina até 4 sinais independentes (quanto mais configurados,
+O backend combina até 3 sinais independentes (quanto mais configurados,
 mais preciso o resultado — mas ele já funciona com zero configuração):
 
 1. **Domínio** — lista local de fontes conhecidas como confiáveis, com
    viés forte, já desmentidas ou de sátira. Sempre ativo, grátis.
 2. **Heurísticas de texto** — clickbait, CAIXA ALTA, ausência de
    autor/data. Sempre ativo, grátis.
-3. **Google Fact Check Tools API** — cruza com checagens reais de milhares
-   de agências no mundo todo (Aos Fatos, Lupa, Boatos.org, etc.), em tempo
-   real. Opcional, gratuito, precisa de uma chave.
-4. **IA (Anthropic/Claude)** — lê o texto do artigo e aponta sinais de
+3. **IA (Anthropic/Claude)** — lê o texto do artigo e aponta sinais de
    desinformação mesmo em sites nunca vistos antes. Opcional, uso pago,
-   precisa de uma chave.
+   precisa de uma chave — disponível no plano Premium da extensão.
 
 Veja o passo a passo completo de deploy e de como conseguir cada chave em
 [`backend/README.md`](backend/README.md).
@@ -67,13 +64,11 @@ Veja o passo a passo completo de deploy e de como conseguir cada chave em
 ## Limitações importantes
 
 - **Não é um veredito jornalístico absoluto.** É um conjunto de sinais
-  (domínio + heurísticas + fact-check + IA) para te ajudar a desconfiar na
-  hora certa — sempre verifique em mais de uma fonte antes de acreditar ou
-  compartilhar.
-- O Google Fact Check Tools só encontra boatos que alguma agência já
-  checou; para desinformação muito nova, o peso da IA e das heurísticas
-  aumenta automaticamente (os pesos são recalculados entre os sinais
-  disponíveis a cada análise).
+  (domínio + heurísticas + IA) para te ajudar a desconfiar na hora certa —
+  sempre verifique em mais de uma fonte antes de acreditar ou compartilhar.
+- Sem a IA configurada (ou fora do plano Premium), o peso de domínio e
+  heurísticas aumenta automaticamente (os pesos são recalculados entre os
+  sinais disponíveis a cada análise), mas a precisão fica mais limitada.
 - A lista local de domínios é um ponto de partida, não uma lista
   definitiva — está em `backend/src/data/domains.json` e pode/deve ser
   editada e ampliada.

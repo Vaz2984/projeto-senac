@@ -72,7 +72,7 @@ function countAlarmEmoji(text) {
  * sensacionalismo. Isso evita que texto desconhecido saia "confiável" só
  * por não ter clickbait óbvio — a heurística sozinha nunca chega ao
  * extremo +1 (a confiança máxima depende de outros sinais: domínio
- * conhecido, fact-check, IA).
+ * conhecido, IA).
  *
  * IMPORTANTE #2: autor/data/tamanho são sinais de apuração FRACOS de
  * propósito — qualquer site, inclusive um fabricando notícia falsa, pode

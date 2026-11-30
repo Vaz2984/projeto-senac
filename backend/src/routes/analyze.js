@@ -77,10 +77,7 @@ router.post('/analyze', async (req, res, next) => {
     const anthropicKeyConfigured = Boolean(process.env.ANTHROPIC_API_KEY);
     const anthropicApiKey = plan === 'premium' ? process.env.ANTHROPIC_API_KEY || null : null;
 
-    const result = await scoreArticle(article, {
-      googleFactCheckApiKey: process.env.GOOGLE_FACT_CHECK_API_KEY || null,
-      anthropicApiKey,
-    });
+    const result = await scoreArticle(article, { anthropicApiKey });
     result.plan = plan;
     result.llmGatedByPlan = plan !== 'premium' && anthropicKeyConfigured;
 
@@ -109,7 +106,6 @@ router.get('/health', (req, res) => {
   res.json({
     ok: true,
     signals: {
-      factcheck: Boolean(process.env.GOOGLE_FACT_CHECK_API_KEY),
       llm: Boolean(process.env.ANTHROPIC_API_KEY),
     },
   });

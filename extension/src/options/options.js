@@ -73,7 +73,6 @@ async function testConnection() {
     signalsList.innerHTML = '';
     const items = [
       ['Domínio + heurísticas', true],
-      ['Google Fact Check Tools API', Boolean(data.signals && data.signals.factcheck)],
       ['Análise por IA (Anthropic)', Boolean(data.signals && data.signals.llm)],
     ];
     for (const [label, active] of items) {

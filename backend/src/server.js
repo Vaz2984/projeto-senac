@@ -73,10 +73,6 @@ app.use((err, req, res, next) => {
 
 const PORT = Number(process.env.PORT || 3000);
 
-if (!process.env.GOOGLE_FACT_CHECK_API_KEY) {
-  // eslint-disable-next-line no-console
-  console.warn('[server] GOOGLE_FACT_CHECK_API_KEY não configurada — sinal de fact-check desativado.');
-}
 if (!process.env.ANTHROPIC_API_KEY) {
   // eslint-disable-next-line no-console
   console.warn('[server] ANTHROPIC_API_KEY não configurada — sinal de IA desativado.');

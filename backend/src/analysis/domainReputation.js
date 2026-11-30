@@ -44,8 +44,8 @@ const CATEGORY_SCORE = {
 // Domínio desconhecido (não é a maioria esmagadora dos sites reais — a base
 // local só cobre um punhado de grandes portais e alguns fakes já
 // desmentidos). Antes esse caso ficava de fora do cálculo (contribution:
-// null), o que na prática dava carta branca: sem GOOGLE_FACT_CHECK_API_KEY
-// nem ANTHROPIC_API_KEY configuradas, sobrava só a heurística de texto, que
+// null), o que na prática dava carta branca: sem ANTHROPIC_API_KEY
+// configurada, sobrava só a heurística de texto, que
 // começa "confiável" e só desconta com clickbait óbvio — então qualquer site
 // nunca visto, mas bem escrito, saía sempre verde/100, mesmo sendo fake news.
 // Um leve desconto por padrão evita esse viés estrutural pro positivo, sem

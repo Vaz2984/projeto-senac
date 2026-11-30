@@ -19,7 +19,5 @@ services:
         value: "60"
       - key: ALLOWED_ORIGINS
         value: ""
-      - key: GOOGLE_FACT_CHECK_API_KEY
-        sync: false
       - key: ANTHROPIC_API_KEY
         sync: false

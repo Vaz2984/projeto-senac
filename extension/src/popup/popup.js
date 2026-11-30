@@ -13,7 +13,6 @@ const VERDICT_LABELS = {
 const SIGNAL_LABELS = {
   domain: 'domínio',
   heuristics: 'heurísticas',
-  factcheck: 'fact-check',
   llm: 'IA',
 };
 
@@ -39,30 +38,6 @@ function renderResult(data) {
     li.textContent = reason;
     reasonsList.appendChild(li);
   });
-
-  const factChecksSection = document.getElementById('factChecksSection');
-  const factChecksList = document.getElementById('factChecksList');
-  factChecksList.innerHTML = '';
-  if (data.factChecks && data.factChecks.length > 0) {
-    data.factChecks.forEach((claim) => {
-      const li = document.createElement('li');
-      const label = `${claim.publisher}: "${claim.rating}"`;
-      if (claim.url) {
-        const a = document.createElement('a');
-        a.href = claim.url;
-        a.target = '_blank';
-        a.rel = 'noopener noreferrer';
-        a.textContent = label;
-        li.appendChild(a);
-      } else {
-        li.textContent = label;
-      }
-      factChecksList.appendChild(li);
-    });
-    factChecksSection.classList.remove('hidden');
-  } else {
-    factChecksSection.classList.add('hidden');
-  }
 
   const llmSection = document.getElementById('llmSection');
   if (data.llm && data.llm.summary) {
