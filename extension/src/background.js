@@ -118,8 +118,62 @@ async function analyzeArticle(article, tabId) {
   }
 }
 
+// Pergunta livre sobre o artigo já analisado da aba (recurso Premium —
+// ver routes/ask.js no backend, que faz o gating de verdade). Reusa o
+// artigo guardado em resultsByTab (a mesma extração usada na análise
+// automática), não precisa pedir pro content script de novo.
+async function askAboutArticle(tabId, question) {
+  const cached = tabId ? resultsByTab.get(tabId) : null;
+  if (!cached || cached.status !== 'ok' || !cached.article) {
+    return { available: false, reason: 'Nenhuma análise desta página ainda — analise a página primeiro.' };
+  }
+
+  const backendUrl = await getBackendUrl();
+  if (!backendUrl) {
+    return { available: false, reason: 'Backend não configurado.' };
+  }
+
+  const plan = await getPlan();
+
+  try {
+    const res = await fetchWithTimeout(
+      `${backendUrl}/api/ask`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...cached.article, question, plan }),
+      },
+      FETCH_TIMEOUT_MS,
+    );
+
+    if (!res.ok) {
+      let message = `O backend respondeu com erro ${res.status}.`;
+      try {
+        const body = await res.json();
+        if (body && body.error) message = body.error;
+      } catch {
+        // resposta sem JSON — mantém mensagem genérica
+      }
+      return { available: false, reason: message };
+    }
+
+    return await res.json();
+  } catch (err) {
+    const timedOut = err && err.name === 'AbortError';
+    return {
+      available: false,
+      reason: timedOut ? 'A IA demorou demais para responder (timeout).' : `Não foi possível contatar o backend: ${err.message}`,
+    };
+  }
+}
+
 FactAIBrowserAPI.runtime.onMessage.addListener((message, sender, sendResponse) => {
   if (!message || !message.type) return false;
+
+  if (message.type === 'FACTAI_ASK') {
+    askAboutArticle(message.tabId, message.question).then(sendResponse);
+    return true; // resposta assíncrona
+  }
 
   if (message.type === 'FACTAI_ANALYZE') {
     const tabId = sender && sender.tab ? sender.tab.id : null;

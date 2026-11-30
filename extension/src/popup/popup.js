@@ -16,6 +16,13 @@ const SIGNAL_LABELS = {
   llm: 'IA',
 };
 
+const CLAIM_VERDICT_LABELS = {
+  false: 'Falso',
+  questionable: 'Duvidoso',
+  true: 'Verdadeiro',
+  unverifiable: 'Não verificável',
+};
+
 let currentTabId = null;
 
 function showState(stateId) {
@@ -42,10 +49,50 @@ function renderResult(data) {
   const llmSection = document.getElementById('llmSection');
   if (data.llm && data.llm.summary) {
     document.getElementById('llmSummary').textContent = data.llm.summary;
+
+    const claimsList = document.getElementById('llmClaimsList');
+    claimsList.innerHTML = '';
+    const claims = data.llm.claims || [];
+    if (claims.length) {
+      claims.forEach((claim) => {
+        const li = document.createElement('li');
+        li.className = 'claim-item';
+
+        const badge = document.createElement('span');
+        const verdict = CLAIM_VERDICT_LABELS[claim.verdict] ? claim.verdict : 'unverifiable';
+        badge.className = `claim-badge ${verdict}`;
+        badge.textContent = CLAIM_VERDICT_LABELS[verdict];
+        li.appendChild(badge);
+
+        const text = document.createElement('div');
+        text.className = 'claim-text';
+        text.textContent = claim.claim || '';
+        li.appendChild(text);
+
+        const explanation = document.createElement('div');
+        explanation.className = 'claim-explanation';
+        explanation.textContent = claim.explanation || '';
+        li.appendChild(explanation);
+
+        claimsList.appendChild(li);
+      });
+      claimsList.classList.remove('hidden');
+    } else {
+      claimsList.classList.add('hidden');
+    }
+
     llmSection.classList.remove('hidden');
   } else {
     llmSection.classList.add('hidden');
   }
+
+  // Pergunte à IA (recurso Premium) só faz sentido mostrar quando a análise
+  // por IA de fato rodou nesta mesma resposta — senão não há com o que
+  // responder com contexto nenhum.
+  document.getElementById('askSection').classList.toggle('hidden', !(data.llm && data.llm.summary));
+  document.getElementById('askHistory').innerHTML = '';
+  document.getElementById('askInput').value = '';
+  setAskStatus('');
 
   // llmGatedByPlan só vem true quando a IA de fato existe no servidor mas
   // foi bloqueada por este ser o plano gratuito (ver backend/routes/analyze.js)
@@ -118,6 +165,63 @@ async function triggerReanalyze(force = false) {
   renderFromBackgroundResult(result);
 }
 
+function setAskStatus(text, type) {
+  const el = document.getElementById('askStatus');
+  el.textContent = text || '';
+  el.className = `ask-status ${type || ''}`.trim();
+  el.classList.toggle('hidden', !text);
+}
+
+async function askQuestion() {
+  const input = document.getElementById('askInput');
+  const question = input.value.trim();
+  if (!question) {
+    setAskStatus('Escreva uma pergunta antes de enviar.', 'error');
+    return;
+  }
+
+  const askBtn = document.getElementById('askBtn');
+  askBtn.disabled = true;
+  setAskStatus('Perguntando…');
+
+  try {
+    const result = await FactAIBrowserAPI.runtime.sendMessage({
+      type: 'FACTAI_ASK',
+      tabId: currentTabId,
+      question,
+    });
+
+    if (result && result.available && result.answer) {
+      const history = document.getElementById('askHistory');
+      const entry = document.createElement('li');
+      entry.className = 'ask-entry';
+
+      const q = document.createElement('div');
+      q.className = 'ask-question';
+      q.textContent = `Você: ${question}`;
+      entry.appendChild(q);
+
+      const a = document.createElement('div');
+      a.className = 'ask-answer';
+      a.textContent = result.answer;
+      entry.appendChild(a);
+
+      history.appendChild(entry);
+      input.value = '';
+      setAskStatus('');
+    } else {
+      setAskStatus(
+        (result && result.reason) || 'Não foi possível obter uma resposta da IA agora.',
+        'error',
+      );
+    }
+  } catch (err) {
+    setAskStatus(`Falha ao perguntar: ${err.message}`, 'error');
+  } finally {
+    askBtn.disabled = false;
+  }
+}
+
 function openOptionsPage() {
   const runtimeApi = typeof browser !== 'undefined' ? browser : chrome; // eslint-disable-line no-undef
   if (runtimeApi.runtime.openOptionsPage) {
@@ -137,6 +241,14 @@ document.getElementById('retryBtn').addEventListener('click', () => triggerReana
 document.getElementById('reanalyzeBtn').addEventListener('click', () => triggerReanalyze(false));
 document.getElementById('forceAnalyzeBtn').addEventListener('click', () => triggerReanalyze(true));
 document.getElementById('upsellBtn').addEventListener('click', openOptionsPage);
+document.getElementById('askBtn').addEventListener('click', askQuestion);
+document.getElementById('askInput').addEventListener('keydown', (ev) => {
+  // Enter envia a pergunta; Shift+Enter continua quebrando linha normalmente.
+  if (ev.key === 'Enter' && !ev.shiftKey) {
+    ev.preventDefault();
+    askQuestion();
+  }
+});
 
 (async function init() {
   const tabs = await FactAIBrowserAPI.tabs.query({ active: true, currentWindow: true });

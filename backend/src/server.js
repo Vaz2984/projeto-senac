@@ -5,6 +5,7 @@ const cors = require('cors');
 const helmet = require('helmet');
 const rateLimit = require('express-rate-limit');
 const analyzeRouter = require('./routes/analyze');
+const askRouter = require('./routes/ask');
 
 const app = express();
 
@@ -52,8 +53,21 @@ const analyzeLimiter = rateLimit({
   message: { error: 'Muitas requisições. Tente novamente em alguns minutos.' },
 });
 
+// /api/ask tem limite próprio, mais apertado: é um recurso Premium (chama a
+// Anthropic por requisição, tem custo real) — não precisa do mesmo volume
+// que a análise automática, que roda em toda página aberta.
+const askLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: Number(process.env.ASK_RATE_LIMIT_MAX || 30),
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { error: 'Muitas perguntas em pouco tempo. Tente novamente em alguns minutos.' },
+});
+
 app.use('/api/analyze', analyzeLimiter);
+app.use('/api/ask', askLimiter);
 app.use('/api', analyzeRouter);
+app.use('/api', askRouter);
 
 app.use((req, res) => {
   res.status(404).json({ error: 'Rota não encontrada.' });

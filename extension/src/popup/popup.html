@@ -63,12 +63,30 @@
         <section id="llmSection" class="section hidden">
           <h2 class="section-title">Análise por IA</h2>
           <p id="llmSummary" class="llm-summary"></p>
+          <ul id="llmClaimsList" class="claims-list hidden"></ul>
+        </section>
+
+        <section id="askSection" class="section ask-section hidden">
+          <h2 class="section-title">Pergunte à IA sobre este artigo</h2>
+          <ul id="askHistory" class="ask-history"></ul>
+          <div class="ask-input-row">
+            <textarea
+              id="askInput"
+              class="ask-input"
+              rows="2"
+              maxlength="500"
+              placeholder="Ex.: Essa alegação tem alguma fonte citada?"
+            ></textarea>
+            <button id="askBtn" class="btn btn-primary">Perguntar</button>
+          </div>
+          <p id="askStatus" class="ask-status hidden"></p>
         </section>
 
         <section id="premiumUpsell" class="section premium-upsell hidden">
           <p>
-            🔒 <strong>Análise por IA</strong> disponível no plano Premium (R$ 29,90/mês) — lê o
-            conteúdo do artigo, não só a formatação.
+            🔒 <strong>Análise por IA</strong> e <strong>pergunte à IA sobre o artigo</strong>
+            disponíveis no plano Premium (R$ 29,90/mês) — lê o conteúdo do artigo, não só a
+            formatação.
           </p>
           <button id="upsellBtn" class="btn btn-secondary">Ver planos</button>
         </section>

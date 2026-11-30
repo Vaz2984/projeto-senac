@@ -75,7 +75,7 @@ async function scoreArticle(article, { anthropicApiKey } = {}) {
     signalsUsed,
     domain: { known: signals.domain.known || false, category: signals.domain.category || null, host: signals.domain.host || null },
     llm: signals.llm.available
-      ? { summary: signals.llm.summary, redFlags: signals.llm.redFlags }
+      ? { summary: signals.llm.summary, redFlags: signals.llm.redFlags, claims: signals.llm.claims || [] }
       : null,
   };
 }

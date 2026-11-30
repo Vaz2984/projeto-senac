@@ -205,6 +205,127 @@ body {
   padding: 10px;
 }
 
+.claims-list {
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.claims-list.hidden {
+  display: none;
+}
+
+.claim-item {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+}
+
+.claim-text {
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.claim-explanation {
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.claim-badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  border-radius: 4px;
+  padding: 1px 6px;
+  margin-right: 6px;
+}
+
+.claim-badge.false {
+  background: var(--red);
+  color: #fff;
+}
+
+.claim-badge.questionable {
+  background: var(--yellow);
+  color: #1a1f2b;
+}
+
+.claim-badge.true {
+  background: var(--green);
+  color: #fff;
+}
+
+.claim-badge.unverifiable {
+  background: var(--muted);
+  color: #fff;
+}
+
+.ask-history {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ask-entry {
+  margin-bottom: 10px;
+}
+
+.ask-question {
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.ask-answer {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 10px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+.ask-input-row {
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+}
+
+.ask-input {
+  flex: 1;
+  resize: vertical;
+  min-height: 36px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--fg);
+  padding: 6px 8px;
+  font-size: 12px;
+  font-family: inherit;
+}
+
+.ask-input-row .btn {
+  margin-top: 0;
+  flex-shrink: 0;
+}
+
+.ask-status {
+  color: var(--muted);
+  font-size: 11px;
+  margin: 8px 0 0;
+}
+
+.ask-status.hidden {
+  display: none;
+}
+
+.ask-status.error {
+  color: var(--red);
+}
+
 .footer {
   margin-top: 16px;
   padding-top: 12px;
