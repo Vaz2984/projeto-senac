@@ -74,6 +74,15 @@ function renderResult(data) {
         explanation.textContent = claim.explanation || '';
         li.appendChild(explanation);
 
+        // Citação literal do próprio artigo que embasa o veredito — a prova
+        // textual concreta, não só a conclusão da IA sobre ela.
+        if (claim.evidence && claim.evidence.trim()) {
+          const evidence = document.createElement('blockquote');
+          evidence.className = 'claim-evidence';
+          evidence.textContent = `"${claim.evidence.trim()}"`;
+          li.appendChild(evidence);
+        }
+
         claimsList.appendChild(li);
       });
       claimsList.classList.remove('hidden');

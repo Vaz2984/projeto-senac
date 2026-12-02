@@ -37,10 +37,16 @@ const AnalysisSchema = z.object({
           .string()
           .max(400)
           .describe('Comprovação: por que esse veredito — contradição, falta de fonte, consistência com fatos conhecidos, etc.'),
+        evidence: z
+          .string()
+          .max(220)
+          .describe(
+            'Citação LITERAL (copiada exatamente, não parafraseada) de um trecho do próprio <artigo> que sustenta ou contradiz a alegação — a prova textual concreta de onde esse veredito vem. Vazio ("") só se a alegação não tiver nenhum trecho de apoio direto no texto (ex.: veredito baseado em ausência de informação).',
+          ),
       }),
     )
     .max(8)
-    .describe('As alegações verificáveis mais importantes do texto, cada uma com veredito individual e a justificativa — não apenas o veredito geral do artigo'),
+    .describe('As alegações verificáveis mais importantes do texto, cada uma com veredito individual, a justificativa E a citação exata do artigo que comprova esse veredito — não apenas o veredito geral do artigo'),
 });
 
 const SYSTEM_PROMPT = `Você é um assistente de checagem de fatos do FactAI. Sua única tarefa é
@@ -62,6 +68,11 @@ Regras importantes:
   individual para cada uma: por que ela parece falsa, duvidosa, verdadeira ou não verificável.
   Isso é usado para mostrar ao usuário, alegação por alegação, a comprovação por trás do
   resultado — não é suficiente só repetir o resumo geral em cada item.
+- Para cada alegação, inclua também em "evidence" a citação LITERAL (copiada exatamente do
+  texto dentro de <artigo>, nunca parafraseada ou inventada) do trecho que sustenta esse
+  veredito — é a prova concreta de onde a conclusão vem, não uma alegação externa sua. Só
+  deixe "evidence" vazio se realmente não houver nenhum trecho de apoio direto (ex.: veredito
+  "duvidoso" por FALTA de alguma informação no texto, não por um trecho específico).
 - Responda estritamente no formato estruturado pedido.`;
 
 function buildUserPrompt({ title, text, domain }) {

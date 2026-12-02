@@ -233,6 +233,16 @@ body {
   line-height: 1.4;
 }
 
+.claim-evidence {
+  margin: 8px 0 0;
+  padding: 6px 0 6px 10px;
+  border-left: 2px solid var(--border);
+  font-style: italic;
+  font-size: 12px;
+  color: var(--fg);
+  line-height: 1.4;
+}
+
 .claim-badge {
   display: inline-block;
   font-size: 10px;
