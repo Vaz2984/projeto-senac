@@ -3,11 +3,24 @@
   <head>
     <meta charset="utf-8" />
     <title>FactAI — Configurações</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=Inter:wght@400;500;600;700&display=swap"
+    />
     <link rel="stylesheet" href="options.css" />
   </head>
   <body>
     <main class="wrap">
-      <h1>FactAI — Configurações</h1>
+      <div class="page-header">
+        <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="5" y="1" width="14" height="22" rx="5" style="fill: #000" />
+          <circle cx="12" cy="6.5" r="3" style="fill: var(--red)" />
+          <circle cx="12" cy="12" r="3" style="fill: #c2760c" />
+          <circle cx="12" cy="17.5" r="3" style="fill: var(--green)" />
+        </svg>
+        <h1>FactAI — Configurações</h1>
+      </div>
       <p class="muted">
         O FactAI depende de um backend hospedado por você na nuvem (não usa localhost). Faça o
         deploy seguindo o <code>backend/README.md</code> do projeto e cole a URL pública abaixo.
@@ -56,7 +69,7 @@
           </div>
           <div id="planMonthlyCard" class="plan-card">
             <div class="plan-card-title">Premium Mensal</div>
-            <div class="plan-card-price">R$ 29,90<span class="plan-card-period">/mês</span></div>
+            <div class="plan-card-price">R$ 7,99<span class="plan-card-period">/mês</span></div>
             <ul class="plan-card-features">
               <li>Tudo do Gratuito</li>
               <li><strong>Análise por IA</strong> do conteúdo</li>
@@ -70,8 +83,8 @@
           <div id="planAnnualCard" class="plan-card">
             <div class="plan-card-badge">Economize 2 meses</div>
             <div class="plan-card-title">Premium Anual</div>
-            <div class="plan-card-price">R$ 299,00<span class="plan-card-period">/ano</span></div>
-            <div class="plan-card-note">equivale a R$ 24,92/mês</div>
+            <div class="plan-card-price">R$ 79,99<span class="plan-card-period">/ano</span></div>
+            <div class="plan-card-note">equivale a R$ 6,67/mês</div>
             <ul class="plan-card-features">
               <li>Tudo do Premium Mensal</li>
               <li>Mesmo valor o ano todo</li>

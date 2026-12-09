@@ -3,12 +3,22 @@
   <head>
     <meta charset="utf-8" />
     <title>FactAI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=Inter:wght@400;500;600;700&display=swap"
+    />
     <link rel="stylesheet" href="popup.css" />
   </head>
   <body>
     <header class="header">
       <div class="brand">
-        <span class="brand-dot"></span>
+        <svg class="brand-mark" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="5" y="1" width="14" height="22" rx="5" style="fill: #000" />
+          <circle cx="12" cy="6.5" r="3" style="fill: var(--red)" />
+          <circle cx="12" cy="12" r="3" style="fill: var(--yellow)" />
+          <circle cx="12" cy="17.5" r="3" style="fill: var(--green)" />
+        </svg>
         <span class="brand-name">FactAI</span>
       </div>
       <button id="optionsBtn" class="icon-btn" title="Configurações" aria-label="Configurações">⚙</button>
@@ -85,7 +95,7 @@
         <section id="premiumUpsell" class="section premium-upsell hidden">
           <p>
             🔒 <strong>Análise por IA</strong> e <strong>pergunte à IA sobre o artigo</strong>
-            disponíveis no plano Premium (a partir de R$ 29,90/mês) — lê o conteúdo do artigo, não só a
+            disponíveis no plano Premium (a partir de R$ 7,99/mês) — lê o conteúdo do artigo, não só a
             formatação.
           </p>
           <button id="upsellBtn" class="btn btn-secondary">Ver planos</button>

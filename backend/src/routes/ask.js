@@ -69,7 +69,7 @@ router.post('/ask', async (req, res, next) => {
         available: false,
         gatedByPlan: gated,
         reason: gated
-          ? 'Perguntas à IA disponíveis apenas no plano Premium (a partir de R$ 29,90/mês).'
+          ? 'Perguntas à IA disponíveis apenas no plano Premium (a partir de R$ 7,99/mês).'
           : 'Análise por IA não configurada (ANTHROPIC_API_KEY ausente).',
       });
     }

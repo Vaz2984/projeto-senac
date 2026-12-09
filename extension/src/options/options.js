@@ -104,8 +104,8 @@ const annualCard = document.getElementById('planAnnualCard');
 const planCurrentLabel = document.getElementById('planCurrentLabel');
 
 const BILLING_LABELS = {
-  monthly: 'Premium Mensal (R$ 29,90/mês)',
-  annual: 'Premium Anual (R$ 299,00/ano)',
+  monthly: 'Premium Mensal (R$ 7,99/mês)',
+  annual: 'Premium Anual (R$ 79,99/ano)',
 };
 
 async function getPlanState() {

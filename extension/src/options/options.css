@@ -1,22 +1,28 @@
 :root {
-  --bg: #ffffff;
-  --fg: #1a1f2b;
-  --muted: #667085;
-  --border: #e4e7ec;
-  --card-bg: #f9fafb;
-  --primary: #2f6fed;
+  --bg: #f7f8fb;
+  --fg: #0b1020;
+  --muted: #68708a;
+  --border: #e3e6ef;
+  --card-bg: #ffffff;
+  --primary: #4f46e5;
   --primary-fg: #ffffff;
-  --green: #2fae60;
-  --red: #d64545;
+  --green: #16a34a;
+  --red: #dc2626;
+  --font-display: "Space Grotesk", "Segoe UI", sans-serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #14171f;
-    --fg: #eef1f6;
-    --muted: #98a2b3;
-    --border: #2a2f3a;
-    --card-bg: #1b1f29;
+    --bg: #0b0e16;
+    --fg: #f2f4f9;
+    --muted: #8992ac;
+    --border: #242a3a;
+    --card-bg: #12161f;
+    --primary: #8b85f0;
+    --primary-fg: #0b0e16;
+    --green: #3dd56b;
+    --red: #f26868;
   }
 }
 
@@ -28,7 +34,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--fg);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family: var(--font-body);
 }
 
 .wrap {
@@ -37,12 +43,21 @@ body {
   padding: 32px 20px 60px;
 }
 
-h1 {
-  font-size: 20px;
+.page-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   margin-bottom: 8px;
 }
 
+h1 {
+  font-family: var(--font-display);
+  font-size: 20px;
+  margin: 0;
+}
+
 h2 {
+  font-family: var(--font-display);
   font-size: 14px;
   margin: 0 0 10px;
 }
