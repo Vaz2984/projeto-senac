@@ -52,22 +52,40 @@
               <li>Reputação de domínio</li>
               <li>Heurísticas de texto</li>
             </ul>
+            <button class="btn btn-secondary plan-select-btn" data-plan="free">Usar Gratuito</button>
           </div>
-          <div id="planPremiumCard" class="plan-card">
-            <div class="plan-card-title">Premium</div>
+          <div id="planMonthlyCard" class="plan-card">
+            <div class="plan-card-title">Premium Mensal</div>
             <div class="plan-card-price">R$ 29,90<span class="plan-card-period">/mês</span></div>
             <ul class="plan-card-features">
               <li>Tudo do Gratuito</li>
               <li><strong>Análise por IA</strong> do conteúdo</li>
+              <li>Comprovação alegação por alegação</li>
+              <li>Pergunte à IA sobre o artigo</li>
             </ul>
+            <button class="btn btn-primary plan-select-btn" data-plan="premium" data-billing="monthly">
+              Assinar Mensal
+            </button>
+          </div>
+          <div id="planAnnualCard" class="plan-card">
+            <div class="plan-card-badge">Economize 2 meses</div>
+            <div class="plan-card-title">Premium Anual</div>
+            <div class="plan-card-price">R$ 299,00<span class="plan-card-period">/ano</span></div>
+            <div class="plan-card-note">equivale a R$ 24,92/mês</div>
+            <ul class="plan-card-features">
+              <li>Tudo do Premium Mensal</li>
+              <li>Mesmo valor o ano todo</li>
+            </ul>
+            <button class="btn btn-primary plan-select-btn" data-plan="premium" data-billing="annual">
+              Assinar Anual
+            </button>
           </div>
         </div>
 
         <p id="planCurrentLabel" class="hint"></p>
-        <button id="togglePlanBtn" class="btn btn-primary"></button>
         <p class="hint">
-          ⚠️ Modo de demonstração: este botão só simula a troca de plano localmente, sem cobrar nada
-          de verdade — não há processamento de pagamento real integrado ainda.
+          ⚠️ Modo de demonstração: os botões acima só simulam a troca de plano localmente, sem
+          cobrar nada de verdade — não há processamento de pagamento real integrado ainda.
         </p>
       </section>
     </main>

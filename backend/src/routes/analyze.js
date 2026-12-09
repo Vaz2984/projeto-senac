@@ -89,7 +89,7 @@ router.post('/analyze', async (req, res, next) => {
     if (result.llmGatedByPlan) {
       result.reasons = result.reasons
         .filter((r) => !r.startsWith('Análise por IA não configurada'))
-        .concat('Análise por IA disponível apenas no plano Premium (R$ 29,90/mês).');
+        .concat('Análise por IA disponível apenas no plano Premium (a partir de R$ 29,90/mês).');
     }
 
     // Log sem dados pessoais/conteúdo do artigo: só domínio + resultado.

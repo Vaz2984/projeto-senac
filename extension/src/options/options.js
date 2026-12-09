@@ -90,50 +90,57 @@ async function testConnection() {
   }
 }
 
-// --- Plano (Gratuito / Premium) -------------------------------------------
+// --- Plano (Gratuito / Premium Mensal / Premium Anual) ---------------------
 //
-// MODO DE DEMONSTRAÇÃO: não há gateway de pagamento integrado ainda — o
-// botão abaixo só grava "premium" localmente (chrome.storage) pra simular o
-// que aconteceria depois de uma assinatura bem-sucedida. O backend respeita
-// esse campo (só chama a IA se plan === 'premium'), então o comportamento é
-// real mesmo sem cobrança real por trás.
+// MODO DE DEMONSTRAÇÃO: não há gateway de pagamento integrado ainda — os
+// botões abaixo só gravam o plano localmente (chrome.storage) pra simular o
+// que aconteceria depois de uma assinatura bem-sucedida. O backend só se
+// importa com "free" vs "premium" (único campo que de fato muda o
+// comportamento — chama a IA ou não); "billing" (mensal/anual) é só pra
+// saber qual cartão destacar aqui e informar, não muda nenhuma regra real.
 const freeCard = document.getElementById('planFreeCard');
-const premiumCard = document.getElementById('planPremiumCard');
+const monthlyCard = document.getElementById('planMonthlyCard');
+const annualCard = document.getElementById('planAnnualCard');
 const planCurrentLabel = document.getElementById('planCurrentLabel');
-const togglePlanBtn = document.getElementById('togglePlanBtn');
 
-async function getPlan() {
-  const stored = await FactAIBrowserAPI.storage.get(['factaiPlan']);
-  return stored && stored.factaiPlan === 'premium' ? 'premium' : 'free';
+const BILLING_LABELS = {
+  monthly: 'Premium Mensal (R$ 29,90/mês)',
+  annual: 'Premium Anual (R$ 299,00/ano)',
+};
+
+async function getPlanState() {
+  const stored = await FactAIBrowserAPI.storage.get(['factaiPlan', 'factaiBilling']);
+  const plan = stored && stored.factaiPlan === 'premium' ? 'premium' : 'free';
+  const billing = stored && stored.factaiBilling === 'annual' ? 'annual' : 'monthly';
+  return { plan, billing };
 }
 
-function renderPlan(plan) {
+function renderPlan({ plan, billing }) {
   freeCard.classList.toggle('active', plan === 'free');
-  premiumCard.classList.toggle('active', plan === 'premium');
+  monthlyCard.classList.toggle('active', plan === 'premium' && billing === 'monthly');
+  annualCard.classList.toggle('active', plan === 'premium' && billing === 'annual');
   planCurrentLabel.textContent =
-    plan === 'premium' ? 'Seu plano atual: Premium (análise por IA ativa).' : 'Seu plano atual: Gratuito.';
-  togglePlanBtn.textContent =
-    plan === 'premium' ? 'Voltar para o Gratuito' : 'Assinar Premium por R$ 29,90/mês (demonstração)';
+    plan === 'premium' ? `Seu plano atual: ${BILLING_LABELS[billing]} — análise por IA ativa.` : 'Seu plano atual: Gratuito.';
 }
 
 async function loadPlan() {
-  renderPlan(await getPlan());
+  renderPlan(await getPlanState());
 }
 
-async function togglePlan() {
-  const current = await getPlan();
-  const next = current === 'premium' ? 'free' : 'premium';
-  await FactAIBrowserAPI.storage.set({ factaiPlan: next });
-  renderPlan(next);
+async function selectPlan(plan, billing) {
+  await FactAIBrowserAPI.storage.set({ factaiPlan: plan, factaiBilling: billing || 'monthly' });
+  renderPlan({ plan, billing: billing || 'monthly' });
   setStatus(
-    next === 'premium'
-      ? 'Plano Premium ativado (demonstração) — a análise por IA entra na próxima análise.'
+    plan === 'premium'
+      ? `${BILLING_LABELS[billing || 'monthly']} ativado (demonstração) — a análise por IA entra na próxima análise.`
       : 'Voltou para o plano Gratuito.',
     'ok',
   );
 }
 
-togglePlanBtn.addEventListener('click', togglePlan);
+for (const btn of document.querySelectorAll('.plan-select-btn')) {
+  btn.addEventListener('click', () => selectPlan(btn.dataset.plan, btn.dataset.billing));
+}
 loadPlan();
 
 document.getElementById('saveBtn').addEventListener('click', saveUrl);
