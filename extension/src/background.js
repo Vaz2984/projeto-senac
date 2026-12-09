@@ -24,6 +24,14 @@ const FETCH_TIMEOUT_MS = 15000;
 // pede uma reanálise automaticamente quando não encontra nada em cache.
 const resultsByTab = new Map();
 
+// Abas com uma análise em andamento agora mesmo (chamada ao backend ainda
+// não voltou). Sem isso, abrir o popup logo depois de carregar a página —
+// ou enquanto o backend está "acordando" num plano gratuito do Render, que
+// pode levar dezenas de segundos — mostra "nenhuma análise ainda" como se
+// nada estivesse acontecendo, quando na verdade só está demorando. Com
+// isso, o popup consegue mostrar "Analisando…" de verdade nesse caso.
+const pendingByTab = new Set();
+
 async function getBackendUrl() {
   const stored = await FactAIBrowserAPI.storage.get(['factaiBackendUrl']);
   const url = (stored && stored.factaiBackendUrl) || '';
@@ -73,6 +81,7 @@ async function analyzeArticle(article, tabId) {
   }
 
   const plan = await getPlan();
+  if (tabId) pendingByTab.add(tabId);
 
   try {
     const res = await fetchWithTimeout(
@@ -109,12 +118,14 @@ async function analyzeArticle(article, tabId) {
     const result = {
       status: 'error',
       message: timedOut
-        ? 'O backend demorou demais para responder (timeout).'
+        ? 'O backend demorou demais para responder (timeout) — se o backend estiver no plano gratuito do Render, ele pode ter "dormido" e precisa de até 1 minuto pra acordar. Tente analisar de novo.'
         : `Não foi possível contatar o backend: ${err.message}`,
     };
     if (tabId) resultsByTab.set(tabId, result);
     clearBadge(tabId);
     return result;
+  } finally {
+    if (tabId) pendingByTab.delete(tabId);
   }
 }
 
@@ -198,7 +209,13 @@ FactAIBrowserAPI.runtime.onMessage.addListener((message, sender, sendResponse) =
   if (message.type === 'FACTAI_GET_RESULT') {
     const tabId = message.tabId;
     const cached = tabId ? resultsByTab.get(tabId) : null;
-    sendResponse(cached || { status: 'no_data' });
+    if (cached) {
+      sendResponse(cached);
+    } else if (tabId && pendingByTab.has(tabId)) {
+      sendResponse({ status: 'pending' });
+    } else {
+      sendResponse({ status: 'no_data' });
+    }
     return false;
   }
 
@@ -249,6 +266,7 @@ if (nativeTabsApi && nativeTabsApi.onUpdated) {
   nativeTabsApi.onUpdated.addListener((tabId, changeInfo) => {
     if (changeInfo.status === 'loading' && changeInfo.url) {
       resultsByTab.delete(tabId);
+      pendingByTab.delete(tabId);
       clearBadge(tabId);
     }
   });
@@ -257,5 +275,6 @@ if (nativeTabsApi && nativeTabsApi.onUpdated) {
 if (nativeTabsApi && nativeTabsApi.onRemoved) {
   nativeTabsApi.onRemoved.addListener((tabId) => {
     resultsByTab.delete(tabId);
+    pendingByTab.delete(tabId);
   });
 }

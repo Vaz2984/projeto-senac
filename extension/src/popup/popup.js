@@ -152,19 +152,43 @@ function renderFromBackgroundResult(result) {
     renderResult(result.data);
     return;
   }
+  if (result.status === 'pending') {
+    // Análise real já em andamento (ex.: backend do Render "acordando" do
+    // plano gratuito, que pode levar até ~1 minuto) — mostra "Analisando…"
+    // de verdade em vez de "nenhuma análise ainda", que parecia que nada
+    // estava acontecendo e levava a clicar em "Analisar" sem necessidade.
+    showState('loadingState');
+    return;
+  }
   showState('noDataState');
 }
 
+// loadResult() auto-repete enquanto o status for "pending", pra popup
+// atualizar sozinho assim que o backend responder — sem isso, quem abre o
+// popup logo após navegar (ou com o backend "dormindo" no Render) via só
+// uma mensagem estática que não reflete o progresso real.
+let pollGeneration = 0;
+
 async function loadResult() {
+  const myGeneration = ++pollGeneration;
   showState('loadingState');
   const result = await FactAIBrowserAPI.runtime.sendMessage({
     type: 'FACTAI_GET_RESULT',
     tabId: currentTabId,
   });
+  if (myGeneration !== pollGeneration) return; // uma chamada mais nova já assumiu (ex.: reanálise manual)
+  if (result && result.status === 'pending') {
+    renderFromBackgroundResult(result);
+    setTimeout(() => {
+      if (myGeneration === pollGeneration) loadResult();
+    }, 1500);
+    return;
+  }
   renderFromBackgroundResult(result);
 }
 
 async function triggerReanalyze(force = false) {
+  pollGeneration++; // cancela qualquer polling de "pending" ainda agendado
   showState('loadingState');
   // FACTAI_REANALYZE já devolve o resultado real da nova análise (o
   // background espera o content script terminar) — sem timeout chutado.
